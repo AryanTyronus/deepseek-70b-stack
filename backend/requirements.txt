@@ -1,0 +1,44 @@
+# Core LLM Serving
+vllm==0.4.0
+torch==2.2.1
+transformers==4.39.3
+accelerate==0.27.2
+sentencepiece==0.2.0
+
+# API Layer
+fastapi==0.110.0
+uvicorn[standard]==0.29.0
+pydantic==2.6.4
+python-dotenv==1.0.1
+requests==2.31.0
+
+# Numerical + Utilities
+numpy==1.26.4
+scipy==1.12.0
+
+# RAG / Embeddings (Optional but Recommended)
+faiss-gpu==1.7.2
+sentence-transformers==2.6.1
+qdrant-client==1.8.2
+
+# Memory / Caching
+redis==5.0.3
+
+# Database (Optional Production Setup)
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.29
+
+# Logging / Monitoring
+loguru==0.7.2
+prometheus-client==0.20.0
+
+# Security / Auth (Optional SaaS Layer)
+python-jose==3.3.0
+passlib[bcrypt]==1.7.4
+
+#⚠️ IMPORTANT NOTE (For GPU Machine Setup)
+#Before installing this, the GPU machine must have:
+#Ubuntu 22.04
+#NVIDIA drivers (535+)
+#CUDA 12.x
+#Correct PyTorch CUDA build

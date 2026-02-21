@@ -1,0 +1,188 @@
+:root {
+  --bg: #f2f5f8;
+  --surface: #ffffff;
+  --surface-muted: #e8eef5;
+  --text: #102235;
+  --text-soft: #4b6075;
+  --accent: #0f9d8f;
+  --accent-strong: #0c7f74;
+  --border: #d7e2ee;
+  --danger: #b33a3a;
+  --shadow: 0 10px 25px rgba(16, 34, 53, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top left, #eef8f7 0%, var(--bg) 55%);
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+}
+
+.navbar__brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.navbar__tagline {
+  margin: 0.2rem 0 0;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.chat-panel {
+  width: min(900px, 100%);
+  margin: 1.25rem auto;
+  padding: 0 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex: 1;
+}
+
+.chat-window {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  min-height: 60vh;
+  max-height: 68vh;
+  overflow-y: auto;
+}
+
+.chat-window__empty {
+  color: var(--text-soft);
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.message-row {
+  display: flex;
+  margin-bottom: 0.75rem;
+}
+
+.message-row--user {
+  justify-content: flex-end;
+}
+
+.message-row--assistant {
+  justify-content: flex-start;
+}
+
+.message-bubble {
+  max-width: 75%;
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  line-height: 1.4;
+}
+
+.message-bubble p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.message-bubble__role {
+  display: inline-block;
+  font-size: 0.73rem;
+  margin-bottom: 0.28rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.message-bubble--assistant {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+
+.message-bubble--user {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.chat-input {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 1rem;
+}
+
+.chat-input input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 157, 143, 0.15);
+}
+
+.chat-input button {
+  border: none;
+  border-radius: 10px;
+  padding: 0.75rem 1.1rem;
+  font-weight: 600;
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.chat-input button:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+.chat-input button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.error-banner {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #f3cccc;
+  background: #fff2f2;
+  color: var(--danger);
+}
+
+@media (max-width: 640px) {
+  .chat-window {
+    min-height: 56vh;
+    max-height: 62vh;
+  }
+
+  .message-bubble {
+    max-width: 88%;
+  }
+
+  .chat-input {
+    flex-direction: column;
+  }
+
+  .chat-input button {
+    width: 100%;
+  }
+}
